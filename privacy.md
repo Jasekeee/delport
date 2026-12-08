@@ -5,34 +5,66 @@ permalink: /privacy/
 
 # Privacy policy
 
-Last updated: 7 December 2026
+Last updated: 8 December 2026
 
-This policy covers the Jira Service Management app **Front Desk** (working name) and its test build
+This policy covers the Jira Service Management app **Front Desk for Jira Service Management** and its test build
 **Front desk spike**, both made by **Delport**. Delport is an independent developer based in Kazakhstan, not a
 company. Delport, not Atlassian, is responsible for how the app processes data.
 
 ## What the app does
 
 The app runs a walk-up queue for a service desk. Visitors scan a QR code, take a number and watch their place in
-line. A wall screen shows who is being served, and agents call the next visitor from the queue. In its "place" mode,
-visitors can see whether a problem at a location has already been reported and press "Me too".
+line. A wall screen shows who is being served, and agents call the next visitor from the queue.
 
 ## What the app stores
 
 The app stores data only in Atlassian's Forge hosted storage, inside your Atlassian site. It stores:
 
-- **Queue tickets:** the ticket number, desk, the reason the visitor picked from a list, the status, the time
-  stamps (checked in, called, finished), and the Atlassian account ID of the agent who called the ticket.
-- **Place reports:** the place code, how many people pressed "Me too", and a status. The app does not record who
-  pressed it.
-- **Tracking codes:** a random code linked to the key of a request, so a visitor can look up the stage of their
-  request.
-- **Settings:** desks, reasons, places and display texts that your admin enters.
-- **Email addresses:** only if a visitor types one, for example to raise a request. The app passes the address to
-  Jira Service Management, which stores it with the request under Atlassian's terms. The app does not keep its own
-  copy.
-- **Test build only:** technical counters, such as the number of calls per hour, and test results. These contain no
-  personal data.
+- **Queue entries:** the number, desk, the reason the visitor picked from a list, the status, the time stamps
+  (checked in, called, finished), the Atlassian account ID of the agent who called the number, the key of the Jira
+  request created when the visitor is called (for example `IT-142`), and a scrambled form (hash) of the visitor's key
+  described below.
+- **Settings:** the queue name, desks, reasons, time zone and, if your admin turns them on, opening hours that your admin enters.
+  When a reason is removed, its name is kept, so that visits that still carry it show the right reason. The app also
+  keeps the desk each agent last chose, under that agent's Atlassian account ID.
+- **Demo data:** if an agent uses **Load demo data** or **Simulate visitors**, the app adds made-up visitors, marked as
+  demo, with made-up addresses at example.com, and a list of their numbers so that **Remove demo data** deletes exactly
+  them and their addresses. They are stored and expire like other queue entries.
+- **Email addresses:** only if a visitor types one while waiting. The address is not verified. The app keeps it in a
+  separate record next to the visitor's number. Anonymous visitors and the wall screen never see it. The app deletes
+  the address:
+  - when the visitor is called and the app has written the address to the Jira Service Management request created
+    for the visit;
+  - when the visitor leaves the queue;
+  - when an agent marks the visit Done or No-show, or uses **Remove all waiting** or **Clear today's queue**;
+  - in every other case, at the end of the queue's day: within an hour after midnight in the queue's time zone,
+    the app's hourly clean-up deletes every address from an earlier day. As a second safeguard, each address is
+    stored with an expiry time at that midnight, so the storage itself removes it within 48 hours after that,
+    even if the clean-up could not run.
+
+  Agents look up the visitor's open requests with their own Jira permissions; the visitor's screen never shows them.
+- **The visit request in Jira Service Management:** when an agent presses Call next, the app creates one request in
+  that agent's name, in the service project where the queue is set up. It contains the visit number, the reason, the
+  desk, the day and, if one was given, the email marked as not verified. The visitor is never added to the request
+  as a participant. The app also attaches a small property to the request with a one-way fingerprint of the email
+  (not the address itself), so the console can show the same person's earlier visits, and the outcome. At Done or
+  No-show the app adds the outcome as an internal comment and resolves the request. These requests are ordinary
+  Jira data: they follow your site's own retention, permissions and deletion, not the app's.
+- **Test builds only** (development, never installed on customer sites): the test build stores technical counters,
+  such as the number of calls per hour; the test app stores test queues with made-up data and deletes them at the
+  end of each test run. Neither contains personal data.
+
+On the visitor's phone, the browser keeps one random key for the day, so that a visitor who closes the page and
+scans the code again returns to their own number. The key identifies the queue entry, not the person, is never put
+in a web address, and is not used for tracking. It stops working at the end of the day.
+
+A browser that shows the wall screen keeps one setting that says so, so that the screen starts dark after a reload.
+It holds no personal data.
+
+If the visitor adds a work email, their own browser keeps only a shortened form of it next to the key (the first three
+characters of the name and the domain, like "a.k•••@company.com"), so the page can show "Added a.k•••@company.com"
+after it is reopened. The full address is never kept in the browser. The shortened form is removed from the phone when
+the visit ends, when the visitor leaves the queue, or the next time the page is opened on a later day.
 
 ## What the app does not do
 
@@ -44,9 +76,9 @@ The app stores data only in Atlassian's Forge hosted storage, inside your Atlass
 ## Who can see the data
 
 - Agents and admins of your site, according to their Jira permissions.
-- Visitors who are not logged in see only queue numbers, how many people are ahead of them, the status of a place
-  (as a number of reports), and the stage of a request when they enter its tracking code. They never see other
-  visitors' names, emails or request details.
+- The wall screen shows only the queue name, the numbers being called with their desks, and how many people wait.
+- Visitors who are not logged in see only queue numbers, how many people are ahead of them, the desk that calls
+  them and the estimated wait. They never see other visitors' names, emails or request details.
 - Delport does not receive the data stored on your site: the app does not send it to us, and we have no tool to
   read it. Atlassian shows Delport usage metrics and error logs. The app is written so that these do not contain
   personal data.
@@ -64,8 +96,16 @@ uses the "Global" setting, Atlassian chooses the regions. See
 
 ## How long data is kept, and how to delete it
 
-- Data stays until your site admin deletes it or uninstalls the app.
-- When the app is uninstalled, Atlassian deletes its storage according to Atlassian's data retention policy. See
+- Email addresses: deleted within an hour after the end of the queue's day, as described above; at most 48 hours
+  after it if the clean-up cannot run.
+- Queue entries: 30 days after their last change, they expire and Atlassian removes them within 48 hours. An agent
+  can delete all of today's entries and email addresses at once with **Clear today's queue** in the queue's menu.
+  A visit's history stays in its Jira Service Management request, not in the app.
+- Settings stay until your admin changes them or the app is uninstalled.
+- When the app deletes data, the app can no longer read it. Atlassian keeps a deleted copy for a limited time so
+  that it can restore data deleted by mistake, then destroys it, backups included, under its data retention policy.
+- When the app is uninstalled, Atlassian keeps its storage for 28 days, so that it can be restored if the app is
+  reinstalled within 21 days, and then destroys it under the same policy. See
   [Data lifecycle for Forge hosted storage](https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/).
 - Requests created in Jira Service Management stay in Jira. They are deleted the normal Jira way.
 - If you visited a desk and want your data removed, ask the service desk team that runs the queue, because they

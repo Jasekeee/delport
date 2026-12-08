@@ -5,7 +5,7 @@ permalink: /support/
 
 # Support
 
-Help for **Front Desk** (working name) for Jira Service Management, made by Delport.
+Help for **Front Desk for Jira Service Management**, made by Delport.
 
 ## How to get help
 

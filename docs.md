@@ -5,7 +5,7 @@ permalink: /docs/
 
 # Documentation
 
-**Front Desk** (working name) is a walk-up queue for Jira Service Management.
+**Front Desk for Jira Service Management** — walk-up queue and QR check-in, no login.
 *This page describes version 1, which is in development in December 2026. It will be updated before release.*
 
 ## What you need
@@ -22,32 +22,38 @@ permalink: /docs/
 3. **Open the service space to everyone.** In the service space that runs the desk, set its channel access to
    **Open**. See
    [Change service space customer permissions](https://support.atlassian.com/jira-service-management-cloud/docs/change-project-customer-permissions/).
-4. **Add your desks.** Open the app's settings page, add a desk (for example "IT desk, floor 2") and the reasons
-   people come (for example "Laptop", "Access", "Pick up equipment").
-5. **Print the QR poster** for each desk from the same page and put it where people queue.
-6. **Open the wall screen** on the TV: in Jira, go to **Apps** → **Now serving**. Click **Full screen**
-   once and the Jira menus disappear.
+4. **Set up the queue.** In the service space, open the **Front Desk** queue page and select **Create queue**. It
+   starts with two desks and four reasons. In the **•••** menu, change the reasons people pick on their phone with
+   **Visit reasons** (up to 6, in the order you want) and set **Opening hours** if the desk keeps them.
+5. **Print the QR poster.** Select **Print QR poster**: a page with the queue name and a large QR code opens in a new
+   tab. Select **Print poster** and put it where people queue.
+6. **Open the wall screen** on the TV. Select **Open wall screen**, move the new tab to the TV and click the screen
+   once: it fills the whole screen and the Jira menus disappear.
 
-Want to try it before real visitors arrive? Select **Load demo data** on the settings page.
+Want to try it before real visitors arrive? In the **•••** menu, select **Load demo data** (six people waiting, with
+made-up addresses at example.com) or **Simulate visitors** (a new visitor every 20 to 40 seconds, for 10 minutes).
+**Remove demo data** deletes the demo visitors and their addresses. A demo visitor you call becomes a request in Jira,
+like anyone else.
 
 ## How it works
 
 - **Visitors** scan the QR code, pick a reason and get a number. Their phone shows how many people are ahead and
   updates by itself. No account is needed.
-- **The wall screen** shows the number being served and the desk.
-- **Agents** open the queue in their service space, select **Call next**, then **Done**. Each visit becomes a
-  request in Jira Service Management, so the team can see real walk-up demand. If two agents select **Call next**
-  at the same moment, each gets a different visitor.
-- **Tracking code:** after a visit, the visitor gets a short code. Entering it on the portal shows the stage of their
-  request (for example "In progress"), and nothing else.
+- **The wall screen** shows the number being served and the desk, the two calls before it, how many people wait and
+  the QR code to join.
+- **Agents** open the queue in their service space, select **Call next**, then **Done** or **No-show**. When an
+  agent calls a visitor, the visit becomes a request in Jira Service Management, so the team can see real walk-up
+  demand. If two agents select **Call next**
+  at the same moment, each gets a different visitor. Under the queue name, the console shows today's numbers:
+  served, the median wait and no-shows.
 
 ## Troubleshooting
 
 | What you see | What to do |
 |---|---|
 | The portal asks visitors to log in | Turn on both settings in step 2, and set the space to **Open** (step 3). |
-| A request form says "We couldn't load this request" | That request type is closed to visitors who are not logged in. Pick another one in the app's settings. |
-| The wall screen still shows Jira menus | Click **Full screen** on the screen. Browsers need one click before a page can go full screen. |
+| The wall screen still shows Jira menus | Click the screen once. Browsers need one click before a page can go full screen. |
+| The wall screen says **Reconnecting** | The screen has had no answer for 30 seconds. It keeps the last numbers and keeps trying; check the TV's network. |
 | The visitor's phone updates a few seconds late | That is expected. Visitors who are not logged in get updates every 5 seconds. Agents see changes at once. |
 | Something else | See [Support](../support/). |
 

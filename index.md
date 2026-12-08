@@ -7,8 +7,8 @@ permalink: /
 
 Apps for Jira Service Management by an independent developer.
 
-**Front Desk** (working name) — a walk-up queue for service desks: visitors take a number by QR code without
-logging in, a wall screen shows who is being served, and agents call the next visitor.
+**Front Desk for Jira Service Management** — walk-up queue and QR check-in, no login. Visitors take a number by QR
+code, a wall screen shows who is being served, and agents call the next visitor.
 
 - [Documentation](docs/)
 - [Support](support/)
