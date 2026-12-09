@@ -11,25 +11,22 @@ permalink: /docs/
 ## What you need
 
 - Jira Service Management Cloud, any plan, including Free.
-- A site admin to install the app and turn on two settings.
+- A site admin to install the app.
 
 ## Set up in 5 minutes
 
 1. **Install the app** from its installation link or the Marketplace.
-2. **Let visitors in without logging in.** Go to ⚙ **Settings** → **Jira apps** → **Help center permissions**.
-   Select **Allow customers to create accounts**, then **Customers can access and send requests from the portal
-   without logging in**, and select **Save**.
-3. **Open the service space to everyone.** In the service space that runs the desk, set its channel access to
+2. **Open the service space to everyone.** In the service space that runs the desk, set its channel access to
    **Open**. See
    [Change service space customer permissions](https://support.atlassian.com/jira-service-management-cloud/docs/change-project-customer-permissions/).
-4. **Set up the queue.** In the service space, open the **Front Desk** queue page and select **Create queue**. It
+3. **Set up the queue.** In the service space, open the **Front Desk** queue page and select **Create queue**. It
    starts with two desks and four reasons. In the **•••** menu, change the reasons people pick on their phone with
    **Visit reasons** (up to 6, in the order you want) and set **Opening hours** if the desk keeps them. **Queue and
    desks** changes the queue name (up to 40 characters) and the desks (1 to 10, up to 20 characters each). Don't use
    people's names as desk names, the wall screen is public.
-5. **Print the QR poster.** Select **Print QR poster**: a page with the queue name and a large QR code opens in a new
+4. **Print the QR poster.** Select **Print QR poster**: a page with the queue name and a large QR code opens in a new
    tab. Select **Print poster** and put it where people queue.
-6. **Open the wall screen** on the TV. Select **Open wall screen**, move the new tab to the TV and click the screen
+5. **Open the wall screen** on the TV. Select **Open wall screen**, move the new tab to the TV and click the screen
    once: it fills the whole screen and the Jira menus disappear.
 
 Want to try it before real visitors arrive? In the **•••** menu, select **Load demo data** (it asks first, then adds
