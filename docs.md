@@ -50,7 +50,8 @@ and takes them out of today's numbers.
   at the same moment, each gets a different visitor. Under the queue name, the console shows today's numbers:
   served, the median wait and no-shows.
 - **The day ends at midnight** in the queue's time zone. If the queue is open and people are still waiting or at a
-  desk, their day goes on until they have been served, and new numbers start after that. If the queue is closed, the
+  desk, their day goes on until they have been served, and new numbers start after that. Closing the queue later that
+  night doesn't end it for them. If the queue is closed, the
   people waiting are taken off, and the requests of those still at a desk are closed with the comment "Closed
   automatically at the end of the day".
 - **Close queue** stops new numbers only. While someone waits or is at a desk, the wall screen keeps showing the
@@ -73,6 +74,8 @@ and takes them out of today's numbers.
 
 - A queue belongs to the first service space whose agent creates it. Agents of other service spaces can't open it.
 - The site has one queue.
+- If a visitor's day goes on past midnight, the email they gave before midnight may be gone when they are called.
+  They can tell it at the desk.
 
 ## Data and uninstalling
 
