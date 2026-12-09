@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Privacy policy
 
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 
 This policy covers the Jira Service Management app **Front Desk for Jira Service Management** and its test build
 **Front desk spike**, both made by **Delport**. Delport is an independent developer based in Kazakhstan, not a
@@ -27,27 +27,37 @@ The app stores data only in Atlassian's Forge hosted storage, inside your Atlass
 - **Settings:** the queue name, desks, reasons, time zone and, if your admin turns them on, opening hours that your admin enters.
   When a reason is removed, its name is kept, so that visits that still carry it show the right reason. The app also
   keeps the desk each agent last chose, under that agent's Atlassian account ID.
+- **Today's counters:** how many visitors were served and did not come, and how many waited how many minutes, for
+  the day line in the console. No numbers, names or addresses.
 - **Demo data:** if an agent uses **Load demo data** or **Simulate visitors**, the app adds made-up visitors, marked as
   demo, with made-up addresses at example.com, and a list of their numbers so that **Remove demo data** deletes exactly
-  them and their addresses. They are stored and expire like other queue entries.
-- **Email addresses:** only if a visitor types one while waiting. The address is not verified. The app keeps it in a
+  them and their addresses. They are stored and expire like other queue entries. Their Jira requests are titled
+  "Demo visit", and **Remove demo data** closes them.
+- **A secret key for fingerprints:** one random key per site, made by the app and kept in the app's storage, used
+  only to make the email fingerprints described below.
+- **Email addresses:** only if a visitor types one while waiting, or an agent types one in at the desk. The address
+  is not verified. The app keeps it in a
   separate record next to the visitor's number. Anonymous visitors and the wall screen never see it. The app deletes
   the address:
   - when the visitor is called and the app has written the address to the Jira Service Management request created
-    for the visit;
+    for the visit (an address the agent types in at the desk is kept until Done or No-show, so the console can show
+    it);
   - when the visitor leaves the queue;
   - when an agent marks the visit Done or No-show, or uses **Remove all waiting** or **Clear today's queue**;
   - in every other case, at the end of the queue's day: within an hour after midnight in the queue's time zone,
     the app's hourly clean-up deletes every address from an earlier day. As a second safeguard, each address is
     stored with an expiry time at that midnight, so the storage itself removes it within 48 hours after that,
-    even if the clean-up could not run.
+    even if the clean-up could not run. If the queue is still open at midnight with people waiting or at a desk,
+    their day goes on until they have been served, and the clean-up waits for it; the 48-hour limit still applies.
 
   Agents look up the visitor's open requests with their own Jira permissions; the visitor's screen never shows them.
 - **The visit request in Jira Service Management:** when an agent presses Call next, the app creates one request in
   that agent's name, in the service project where the queue is set up. It contains the visit number, the reason, the
   desk, the day and, if one was given, the email marked as not verified. The visitor is never added to the request
   as a participant. The app also attaches a small property to the request with a one-way fingerprint of the email
-  (not the address itself), so the console can show the same person's earlier visits, and the outcome. At Done or
+  (not the address itself), so the console can show the same person's earlier visits, and the outcome. The
+  fingerprint is made with your site's secret key (HMAC-SHA-256), so it can't be matched to an address without
+  that key, and fingerprints from different sites don't match each other. At Done or
   No-show the app adds the outcome as an internal comment and resolves the request. These requests are ordinary
   Jira data: they follow your site's own retention, permissions and deletion, not the app's.
 - **Test builds only** (development, never installed on customer sites): the test build stores technical counters,
