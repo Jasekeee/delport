@@ -44,11 +44,10 @@ The app stores data only in Atlassian's Forge hosted storage, inside your Atlass
     it);
   - when the visitor leaves the queue;
   - when an agent marks the visit Done or No-show, or uses **Remove all waiting** or **Clear today's queue**;
-  - in every other case, at the end of the queue's day: within an hour after midnight in the queue's time zone,
-    the app's hourly clean-up deletes every address from an earlier day. As a second safeguard, each address is
-    stored with an expiry time at that midnight, so the storage itself removes it within 48 hours after that,
-    even if the clean-up could not run. If the queue is still open at midnight with people waiting or at a desk,
-    their day goes on until they have been served, and the clean-up waits for it; the 48-hour limit still applies.
+  - in every other case, at the end of the queue's day, and never more than 23 hours after it was given: each
+    address is stored with an expiry time at the queue's midnight or 22 hours after it was given, whichever comes
+    first, and the app's hourly clean-up deletes it within the hour after that. As a second safeguard, the storage
+    itself removes an expired address within 48 hours, even if the clean-up could not run.
 
   Agents look up the visitor's open requests with their own Jira permissions; the visitor's screen never shows them.
 - **The visit request in Jira Service Management:** when an agent presses Call next, the app creates one request in
@@ -106,8 +105,8 @@ uses the "Global" setting, Atlassian chooses the regions. See
 
 ## How long data is kept, and how to delete it
 
-- Email addresses: deleted within an hour after the end of the queue's day, as described above; at most 48 hours
-  after it if the clean-up cannot run.
+- Email addresses: deleted within an hour after the end of the queue's day, and never more than 23 hours after
+  they were given, as described above; at most 48 hours after their expiry if the clean-up cannot run.
 - Queue entries: 30 days after their last change, they expire and Atlassian removes them within 48 hours. An agent
   can delete all of today's entries and email addresses at once with **Clear today's queue** in the queue's menu.
   A visit's history stays in its Jira Service Management request, not in the app.
