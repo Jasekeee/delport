@@ -31,8 +31,9 @@ permalink: /docs/
 
 Want to try it before real visitors arrive? In the **•••** menu, select **Load demo data** (it asks first, then adds
 six people waiting, with made-up addresses at example.com) or **Simulate visitors** (a new visitor every 20 to 40
-seconds, for 10 minutes). Demo visitors are marked **Demo** in the console. A demo visitor you call becomes a request
-in Jira titled "Demo visit". **Remove demo data** deletes the demo visitors and their addresses, closes their requests
+seconds, for 10 minutes). While there is demo data, a line above the console says so. A demo visitor who gave an email
+shows a made-up Jira user, open requests and earlier visits, so you can see what the desk card looks like; nothing is
+read from or written to Jira for it. A demo visitor you call becomes a request in Jira titled "Demo visit". **Remove demo data** deletes the demo visitors and their addresses, closes their requests
 and takes them out of today's numbers.
 
 ## How it works
