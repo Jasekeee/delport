@@ -5,11 +5,11 @@ permalink: /privacy/
 
 # Privacy policy
 
-Last updated: 9 December 2026
+Last updated: 10 December 2026
 
 This policy covers the Jira Service Management app **Front Desk for Jira Service Management** and its test build
 **Front desk spike**, both made by **Delport**. Delport is an independent developer based in Kazakhstan, not a
-company. Delport, not Atlassian, is responsible for how the app processes data.
+company. Delport, not Atlassian, is responsible for how the app processes data. Delport acts as a data processor for the customer.
 
 ## What the app does
 
@@ -21,12 +21,12 @@ line. A wall screen shows who is being served, and agents call the next visitor 
 The app stores data only in Atlassian's Forge hosted storage, inside your Atlassian site. It stores:
 
 - **Queue entries:** the number, desk, the reason the visitor picked from a list, the status, the time stamps
-  (checked in, called, finished), the Atlassian account ID of the agent who called the number, the key of the Jira
+  (checked in, called, finished), the key of the Jira
   request created when the visitor is called (for example `IT-142`), and a scrambled form (hash) of the visitor's key
   described below.
 - **Settings:** the queue name, desks, reasons, time zone and, if your admin turns them on, opening hours that your admin enters.
   When a reason is removed, its name is kept, so that visits that still carry it show the right reason. The app also
-  keeps the desk each agent last chose, under that agent's Atlassian account ID.
+  keeps the desk each agent last chose, under a scrambled form of the agent's account ID, for 30 days after last use.
 - **Today's counters:** how many visitors were served and did not come, and how many waited how many minutes, for
   the day line in the console. No numbers, names or addresses.
 - **Demo data:** if an agent uses **Load demo data** or **Simulate visitors**, the app adds made-up visitors, marked as
