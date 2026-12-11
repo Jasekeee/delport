@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Privacy policy
 
-Last updated: 10 December 2026
+Last updated: 11 December 2026
 
 This policy covers the Jira Service Management app **Front Desk for Jira Service Management** and its test build
 **Front desk spike**, both made by **Delport**. Delport is an independent developer based in Kazakhstan, not a
@@ -102,6 +102,8 @@ Delport shares data with no one. Atlassian hosts the app and its storage, and At
 Data is stored in Forge hosted storage, in the same location as your site's data residency setting. If your site
 uses the "Global" setting, Atlassian chooses the regions. See
 [Forge data residency](https://developer.atlassian.com/platform/forge/data-residency/).
+
+All data the app stores (queue entries, settings, today's counters, demo data, the secret key and email addresses) is in scope for data residency and moves with your site. Visit requests are ordinary Jira data and follow Jira's own data residency.
 
 ## How long data is kept, and how to delete it
 
