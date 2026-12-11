@@ -6,7 +6,7 @@ permalink: /docs/
 # Documentation
 
 **Front Desk for Jira Service Management** — walk-up queue and QR check-in, no login.
-*This page describes version 1, which is in development in December 2026. It will be updated before release.*
+*This page describes version 1.*
 
 ## What you need
 
@@ -16,17 +16,14 @@ permalink: /docs/
 ## Set up in 5 minutes
 
 1. **Install the app** from its installation link or the Marketplace.
-2. **Open the service space to everyone.** In the service space that runs the desk, set its channel access to
-   **Open**. See
-   [Change service space customer permissions](https://support.atlassian.com/jira-service-management-cloud/docs/change-project-customer-permissions/).
-3. **Set up the queue.** In the service space, open the **Front Desk** queue page and select **Create queue**. It
+2. **Set up the queue.** In the service space, open the **Front Desk** queue page and select **Create queue**. It
    starts with two desks and four reasons. In the **•••** menu, change the reasons people pick on their phone with
    **Visit reasons** (up to 6, in the order you want) and set **Opening hours** if the desk keeps them. **Queue and
    desks** changes the queue name (up to 40 characters) and the desks (1 to 10, up to 20 characters each). Don't use
    people's names as desk names, the wall screen is public.
-4. **Print the QR poster.** Select **Print QR poster**: a page with the queue name and a large QR code opens in a new
+3. **Print the QR poster.** Select **Print QR poster**: a page with the queue name and a large QR code opens in a new
    tab. Select **Print poster** and put it where people queue.
-5. **Open the wall screen** on the TV. Select **Open wall screen**, move the new tab to the TV and click the screen
+4. **Open the wall screen** on the TV. Select **Open wall screen**, move the new tab to the TV and click the screen
    once: it fills the whole screen and the Jira menus disappear.
 
 Want to try it before real visitors arrive? In the **•••** menu, select **Load demo data** (it asks first, then adds
@@ -61,7 +58,7 @@ and takes them out of today's numbers.
 
 | What you see | What to do |
 |---|---|
-| The portal asks visitors to log in | Turn on both settings in step 2, and set the space to **Open** (step 3). |
+| The visitor's phone asks to log in | Print the poster again with **Print QR poster**: its code opens Front Desk's own page, which needs no login. |
 | The wall screen still shows Jira menus | Click the screen once. Browsers need one click before a page can go full screen. |
 | The wall screen says **Reconnecting** | The screen has had no answer for 30 seconds. It keeps the last numbers and keeps trying; check the TV's network. |
 | The visitor's phone updates a few seconds late | That is expected. Visitors who are not logged in get updates every 5 seconds. Agents see changes at once. |
