@@ -64,6 +64,7 @@ and takes them out of today's numbers.
 | The visitor's phone updates a few seconds late | That is expected. Visitors who are not logged in get updates every 5 seconds. Agents see changes at once. |
 | The console says "Couldn't create a Jira request for this visit." | Jira did not answer when the visitor was called. Serve the visitor as usual; the visit still counts in today's numbers. |
 | The console says "Couldn't create a Jira request: every request type here has extra required fields." | Front Desk fills in only Summary and Description. In the service space, add a request type (for example "Walk-up visit") that has both and requires nothing else. The next Call next uses it. |
+| Requests closed by Front Desk stay in the **All open** queue, with an empty Resolution | Your Jira site has no resolutions yet, so Front Desk closes requests without one. Add resolutions (for example Done and Won't Do) in Jira **Settings → Work items → Resolutions**. Requests closed after that get one. |
 | Something else | See [Support](../support/). |
 
 ## Known limitations
