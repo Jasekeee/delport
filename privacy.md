@@ -5,7 +5,7 @@ permalink: /privacy/
 
 # Privacy policy
 
-Last updated: 11 December 2026
+Last updated: 23 December 2026
 
 This policy covers the Jira Service Management app **Front Desk for Jira Service Management** and its test build
 **Front desk spike**, both made by **Delport**. Delport is an independent developer based in Kazakhstan, not a
@@ -133,4 +133,4 @@ announce it in the app's Marketplace listing.
 
 ## Contact
 
-Delport — medetkhanzhasulan@gmail.com
+Delport — frontdeskapp.help@gmail.com
