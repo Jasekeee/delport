@@ -13,3 +13,4 @@ code, a wall screen shows who is being served, and agents call the next visitor.
 - [Documentation](docs/)
 - [Support](support/)
 - [Privacy policy](privacy/)
+- [Security policy](security/)

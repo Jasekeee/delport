@@ -17,6 +17,8 @@ include:
 
 Issues are public, so please do not post visitors' names, emails, request details or your site address there.
 
+You can also email **[frontdeskapp.help@gmail.com](mailto:frontdeskapp.help@gmail.com)**.
+
 We answer as soon as we can, usually within 3 business days. Support is free.
 
 ## Before you write
@@ -25,8 +27,9 @@ Most problems have a quick fix. See **Troubleshooting** in the [documentation](.
 
 ## Security problems
 
-Please do not report security problems in issues. Email the address in the
-[privacy policy](../privacy/#contact) with the word **Security** in the subject.
+Please do not report security problems in issues. Email
+**[frontdeskapp.help@gmail.com](mailto:frontdeskapp.help@gmail.com)** with the word **Security** in the subject.
+See our [security policy](../security/).
 
 ## Privacy and data deletion
 
